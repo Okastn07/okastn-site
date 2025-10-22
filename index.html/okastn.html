@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>OKASTN — IT Services</title>
+  <meta name="description" content="OKASTN — Bold, professional IT services. Networks, support, system admin, and cloud solutions." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#070707; /* near-black */
+      --card:#0f0f0f;
+      --muted:#bdbdbd;
+      --white:#ffffff;
+      --red:#e11b22; /* primary accent */
+      --glass: rgba(255,255,255,0.03);
+      --max-width:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial;color:var(--white);background:linear-gradient(180deg,#050505 0%, var(--bg) 100%);}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--max-width);margin:0 auto;padding:28px}
+
+    /* Header / Nav */
+    header{position:sticky;top:12px;z-index:50}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));backdrop-filter:blur(6px);}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{display:inline-flex;align-items:center;gap:10px}
+    .logo svg{height:44px;width:44px}
+    .brand h1{font-size:18px;margin:0;letter-spacing:1px}
+    .brand p{margin:0;font-size:12px;color:var(--muted)}
+    nav ul{display:flex;gap:18px;align-items:center;margin:0;padding:0;list-style:none}
+    nav a{font-weight:600;color:var(--muted);padding:8px 10px;border-radius:8px}
+    nav a:hover{color:var(--white);background:rgba(255,255,255,0.02)}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr;gap:28px;align-items:center;padding:64px 0}
+    .hero-inner{display:flex;flex-direction:column;gap:20px}
+    .eyebrow{display:inline-block;background:var(--red);padding:6px 10px;border-radius:999px;font-weight:700;font-size:13px}
+    h2{font-size:36px;line-height:1.02;margin:0}
+    p.lead{color:var(--muted);max-width:720px}
+    .hero-cta{display:flex;gap:12px}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:12px;font-weight:700;border:2px solid transparent;cursor:pointer}
+    .btn-primary{background:var(--red);color:var(--white);box-shadow:0 6px 20px rgba(225,27,34,0.18)}
+    .btn-outline{background:transparent;border:2px solid rgba(255,255,255,0.06);color:var(--white)}
+
+    /* Feature side card */
+    .hero-grid{display:grid;grid-template-columns:1fr;gap:18px}
+    .card{background:linear-gradient(180deg,var(--card), rgba(255,255,255,0.01));border-radius:14px;padding:18px;border:1px solid rgba(255,255,255,0.03)}
+    .service-list{display:flex;flex-direction:column;gap:12px}
+    .service-item{display:flex;gap:12px;align-items:flex-start}
+    .service-item .dot{height:12px;width:12px;border-radius:4px;background:var(--red);margin-top:6px}
+
+    /* Services */
+    .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:10px}
+    .service-card{padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.03)}
+    .service-card h3{margin:6px 0 8px}
+    .service-card p{margin:0;color:var(--muted);font-size:14px}
+
+    /* About */
+    .about{display:flex;gap:24px;align-items:center}
+    .about .media{flex:0 0 240px}
+    .about .media .box{height:160px;border-radius:12px;background:linear-gradient(135deg,var(--red), #8b0f11);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:24px}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr;gap:18px}
+    form{display:grid;gap:12px}
+    input,textarea{padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--white)}
+    input::placeholder,textarea::placeholder{color:rgba(255,255,255,0.4)}
+    textarea{min-height:120px;resize:vertical}
+    .muted{color:var(--muted);font-size:13px}
+
+    footer{padding:32px 0;color:var(--muted);font-size:13px;text-align:center}
+
+    /* Utilities */
+    .grid{display:grid;gap:18px}
+    .badge{padding:6px 10px;border-radius:8px;background:var(--glass);font-weight:600}
+
+    @media(min-width:900px){
+      .hero{grid-template-columns:1fr 420px}
+      h2{font-size:48px}
+      .hero-grid{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr 360px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">
+          <!-- Simple logo SVG: red rounded square with OK monogram -->
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <rect x="0" y="0" width="64" height="64" rx="12" fill="var(--red)"></rect>
+            <text x="50%" y="54%" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="28" fill="white">OK</text>
+          </svg>
+        </div>
+        <div>
+          <h1>OKASTN</h1>
+          <p>IT Services — Networks • Support • Cloud</p>
+        </div>
+      </div>
+      <nav aria-label="Primary navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="home" class="hero">
+      <div class="hero-inner">
+        <span class="eyebrow">Premium IT Support</span>
+        <h2>Bold. Reliable. Fast — IT services that keep your business moving.</h2>
+        <p class="lead">OKASTN delivers professional IT solutions — from network setup and system administration to managed support and cloud migrations. We focus on uptime, security, and predictable performance so you can focus on growth.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#contact">Get a Quote</a>
+          <a class="btn btn-outline" href="#services">Our Services</a>
+        </div>
+        <div class="badge muted" style="margin-top:12px;display:inline-block">Serving businesses in Mpumalanga & Gauteng</div>
+      </div>
+
+      <aside class="hero-grid">
+        <div class="card">
+          <h3 style="margin-top:0">Featured services</h3>
+          <div class="service-list">
+            <div class="service-item"><div class="dot"></div><div><strong>Network Setup & Security</strong><div class="muted">Secure LAN/WAN, firewalls, VPNs.</div></div></div>
+            <div class="service-item"><div class="dot"></div><div><strong>Managed IT Support</strong><div class="muted">Helpdesk, remote assistance, onsite visits.</div></div></div>
+            <div class="service-item"><div class="dot"></div><div><strong>Cloud Migrations</strong><div class="muted">Office 365 & cloud file systems, backups.</div></div></div>
+            <div class="service-item"><div class="dot"></div><div><strong>Systems Administration</strong><div class="muted">Server maintenance, updates, monitoring.</div></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h4 style="margin:0 0 8px 0">Why clients choose us</h4>
+          <p class="muted" style="margin:0">Rapid response SLA, transparent pricing, and engineers with practical experience across public and private sectors.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section id="about" style="margin-top:28px">
+      <div class="card about">
+        <div class="media">
+          <div class="box">OKASTN</div>
+        </div>
+        <div>
+          <h3>About OKASTN</h3>
+          <p class="muted">OKASTN is an IT services provider focused on small and medium enterprises. Our technicians specialise in systems administration, network design, helpdesk support and secure cloud integrations. We combine professional processes with a hands-on approach to keep things running without surprises.</p>
+          <p class="muted" style="margin-top:10px"><strong>Mission:</strong> Provide dependable, secure, and cost-effective IT services that empower local businesses.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" style="margin-top:28px">
+      <h3 style="margin-bottom:12px">Our Services</h3>
+      <div class="services">
+        <article class="service-card">
+          <h3>Network Design & Security</h3>
+          <p>Structured cabling guidance, firewalls, segmentation and ongoing vulnerability management to protect your business from threats.</p>
+        </article>
+
+        <article class="service-card">
+          <h3>Managed Support</h3>
+          <p>Flexible helpdesk plans (remote and onsite), ticketing and SLAs to match your needs with predictable costs.</p>
+        </article>
+
+        <article class="service-card">
+          <h3>Systems Administration</h3>
+          <p>Server setup and maintenance, patch management, monitoring, and backup strategies for business continuity.</p>
+        </article>
+
+        <article class="service-card">
+          <h3>Cloud & Office 365</h3>
+          <p>Migrations, user provisioning, SharePoint/OneDrive setup and secure cloud backups to modernise your workflows.</p>
+        </article>
+
+        <article class="service-card">
+          <h3>IT Consulting</h3>
+          <p>Strategy, audits and budgeting advice so technology investments deliver measurable business value.</p>
+        </article>
+
+        <article class="service-card">
+          <h3>Onsite Visits & Training</h3>
+          <p>Practical training for staff, onboarding and scheduled maintenance visits to reduce recurring issues.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" style="margin-top:28px">
+      <h3>Contact</h3>
+      <div class="card contact-grid">
+        <div>
+          <p class="muted">Interested in working together? Send us a message and we'll get back within one business day.</p>
+          <form id="contactForm" onsubmit="return handleSubmit(event)">
+            <input type="text" id="name" placeholder="Your full name" required />
+            <input type="email" id="email" placeholder="Your email address" required />
+            <input type="text" id="subject" placeholder="Subject" />
+            <textarea id="message" placeholder="How can we help you?" required></textarea>
+            <div style="display:flex;gap:12px;margin-top:6px">
+              <button type="submit" class="btn btn-primary">Send message</button>
+              <a class="btn btn-outline" href="mailto:info@okastn.example?subject=Enquiry%20from%20website">Email us</a>
+            </div>
+          </form>
+          <p class="muted" style="margin-top:12px">Phone: +27 76 264 2251 • Email: survivemash@gmail.com</p>
+        </div>
+
+        <aside style="padding-left:6px">
+          <div class="card">
+            <h4 style="margin-top:0">Office</h4>
+            <p class="muted" style="margin:0">Nelspruit (Mbombela), Mpumalanga • Remote support available</p>
+            <hr style="border:none;border-top:1px solid rgba(255,255,255,0.03);margin:12px 0" />
+            <h4 style="margin:0 0 8px 0">Working hours</h4>
+            <p class="muted" style="margin:0">Mon — Fri: 08:00 — 17:00</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      <div style="max-width:var(--max-width);margin:18px auto 0;padding:12px">© <span id="year"></span> OKASTN. All rights reserved.</div>
+    </footer>
+  </main>
+
+  <script>
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function handleSubmit(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const subject = document.getElementById('subject').value.trim() || 'Website enquiry';
+      const message = document.getElementById('message').value.trim();
+      if(!name || !email || !message){
+        alert('Please complete the required fields.');
+        return false;
+      }
+      // Build mailto fallback — since there's no backend, open user's mail client prefilled.
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+      const mailto = `mailto:survivemash@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+      // open in new window
+      window.location.href = mailto;
+      return false;
+    }
+  </script>
+</body>
+</html>
